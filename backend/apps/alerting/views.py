@@ -58,8 +58,10 @@ class AlertViewSet(viewsets.ReadOnlyModelViewSet):
     def resolve(self, request, pk=None):
         alert = self.get_object()
         # Update bersyarat: aman terhadap dua resolve bersamaan (hanya satu yang menang).
-        updated = Alert.objects.filter(pk=alert.pk, resolved_at__isnull=True).update(
-            resolved_at=timezone.now(), resolved_by=request.user
+        from apps.realtime.helpers import resolve_alerts
+        updated = resolve_alerts(
+            Alert.objects.filter(pk=alert.pk, resolved_at__isnull=True),
+            resolved_at=timezone.now(), resolved_by=request.user,
         )
         if not updated:
             return Response(

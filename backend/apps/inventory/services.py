@@ -60,8 +60,12 @@ def resolve_low_stock_if_replenished(spare_part, now):
     """
     if spare_part.quantity_on_hand < spare_part.reorder_point:
         return
-    Alert.objects.filter(
-        alert_type=Alert.AlertType.LOW_STOCK,
-        spare_part_id=spare_part.id,
-        resolved_at__isnull=True,
-    ).update(resolved_at=now, resolved_by=None)
+    from apps.realtime.helpers import resolve_alerts
+    resolve_alerts(
+        Alert.objects.filter(
+            alert_type=Alert.AlertType.LOW_STOCK,
+            spare_part_id=spare_part.id,
+            resolved_at__isnull=True,
+        ),
+        resolved_at=now, resolved_by=None,
+    )

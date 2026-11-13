@@ -156,8 +156,10 @@ def _resolve_linked_alert(work_order, now):
     auto-resolve elsewhere in this codebase.
     """
     if work_order.alert_id:
-        Alert.objects.filter(pk=work_order.alert_id, resolved_at__isnull=True).update(
-            resolved_at=now, resolved_by=None
+        from apps.realtime.helpers import resolve_alerts
+        resolve_alerts(
+            Alert.objects.filter(pk=work_order.alert_id, resolved_at__isnull=True),
+            resolved_at=now, resolved_by=None,
         )
 
 
@@ -208,4 +210,6 @@ def apply_transition(work_order, to_status, user, data, now=None):
 
     work_order.status = to_status
     work_order.save()
+    from apps.realtime.emitter import emit_event
+    emit_event("work_order.status_changed", "work_order", work_order.pk)
     return work_order
