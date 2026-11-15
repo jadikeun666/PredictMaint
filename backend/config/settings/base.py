@@ -131,7 +131,7 @@ REDIS_URL = f"redis://{REDIS_HOST}:{REDIS_PORT}"
 CHANNEL_LAYERS = {
     "default": {
         "BACKEND": "channels_redis.core.RedisChannelLayer",
-        "CONFIG": {"hosts": [(REDIS_HOST, int(REDIS_PORT))]},
+        "CONFIG": {"hosts": [{"address": REDIS_URL, "socket_timeout": 15}]},  # Sesi G: redis-py 8 default 5s == brpop_timeout channels_redis -> TimeoutError; harus > 5s
     }
 }
 
