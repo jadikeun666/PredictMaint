@@ -4,7 +4,7 @@ export interface NavItem { path: string; label: string; roles: readonly UserRole
 const ALL = ["ADMIN", "ENGINEER", "TECHNICIAN", "VIEWER"] as const satisfies readonly UserRole[];
 
 export const NAV: NavItem[] = [
-  { path: "/dashboard", label: "Dashboard", roles: ALL, built: false },
+  { path: "/dashboard", label: "Dashboard", roles: ALL, built: true },
   { path: "/alerts", label: "Alert", roles: ALL, built: true },
   { path: "/work-orders", label: "Work Order", roles: ALL, built: false },
   { path: "/gantt", label: "Jadwal", roles: ALL, built: false },

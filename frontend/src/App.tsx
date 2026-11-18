@@ -6,6 +6,7 @@ import type { User } from "./api/types";
 import { AuthProvider, useAuth } from "./auth/auth";
 import { navFor } from "./nav";
 import AlertsPage from "./pages/Alerts";
+import DashboardPage from "./pages/Dashboard";
 import Login from "./pages/Login";
 import { useLive } from "./ws/useLive";
 
@@ -44,8 +45,9 @@ function Routing({ qc }: { qc: QueryClient }) {
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route element={<Protected />}>
+        <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/alerts" element={<AlertsPage />} />
-        <Route path="*" element={<Navigate to="/alerts" replace />} />
+        <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Route>
     </Routes>
   );

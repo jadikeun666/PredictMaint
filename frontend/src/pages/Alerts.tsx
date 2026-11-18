@@ -6,10 +6,8 @@ import type { Alert, Page } from "../api/types";
 import { useAuth } from "../auth/auth";
 import { canResolveAlert } from "../auth/permissions";
 import { SeverityBadge } from "../components/SeverityBadge";
-import { fmtLocal, fmtUtc } from "../lib/format";
+import { Time } from "../components/Time";
 import { ALERT_TYPE_LABEL } from "../lib/labels";
-
-const Time = ({ iso }: { iso: string }) => <time dateTime={iso} title={fmtUtc(iso)}>{fmtLocal(iso)}</time>;
 
 function objectLabel(a: Alert, l?: Lookups): string {
   if (a.bearing) {

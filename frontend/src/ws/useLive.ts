@@ -1,22 +1,28 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { getAccess, refreshAccess } from "../api/client";
+import { throttleTrailing } from "../lib/throttle";
 import { createLive, type LiveStatus } from "./live";
 
-// Event alert.* dan (re)koneksi hanya meng-invalidate query; REST yang mengambil data. Event work_order.* dan prediction.* belum dipakai.
+// Event hanya meng-invalidate query; REST yang mengambil data. prediction.created bisa datang tiap detik, jadi di-throttle 2 detik.
+// work_order.* belum dipakai.
 export function useLive(enabled: boolean): LiveStatus {
   const qc = useQueryClient();
   const [status, setStatus] = useState<LiveStatus>("offline");
   useEffect(() => {
     if (!enabled) return;
+    const preds = throttleTrailing(() => void qc.invalidateQueries({ queryKey: ["predictions"] }), 2000);
     const live = createLive({
       url: `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/ws/live/`,
       getToken: getAccess, refresh: refreshAccess, onStatus: setStatus,
-      onEvent: (ch) => { if (ch.startsWith("alert.")) void qc.invalidateQueries({ queryKey: ["alerts"] }); },
+      onEvent: (ch) => {
+        if (ch.startsWith("alert.")) void qc.invalidateQueries({ queryKey: ["alerts"] });
+        else if (ch === "prediction.created") preds.call();
+      },
       onResync: () => void qc.invalidateQueries(),
     });
     live.start();
-    return () => live.stop();
+    return () => { live.stop(); preds.cancel(); };
   }, [enabled, qc]);
   return status;
 }

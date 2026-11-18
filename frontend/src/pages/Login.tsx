@@ -10,12 +10,12 @@ export default function Login() {
   const [p, setP] = useState("");
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  if (user) return <Navigate to="/alerts" replace />;
+  if (user) return <Navigate to="/dashboard" replace />;
 
   async function submit(e: FormEvent) {
     e.preventDefault();
     setBusy(true); setErr(null);
-    try { await login(u, p); nav("/alerts", { replace: true }); }
+    try { await login(u, p); nav("/dashboard", { replace: true }); }
     catch (x) { setErr(x instanceof ApiError ? (x.code === "no_active_account" ? "Username atau password salah." : x.detail) : "Tidak dapat menghubungi server."); }
     finally { setBusy(false); }
   }

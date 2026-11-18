@@ -26,3 +26,16 @@ tbody tr:nth-child(even) { background: var(--table-stripe); }
 label { display: grid; gap: var(--p-space-1); }
 input:not([type="checkbox"]) { background: var(--bg); color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--btn-radius); padding: var(--p-space-2) var(--p-space-3); font: inherit; }
 [role="alert"] { color: var(--sev-critical); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: var(--p-space-4); }
+.bearing-card { align-content: start; }
+.bearing-card h2 { margin: 0; font-size: var(--p-text-lg); }
+.bearing-card p { margin: 0; }
+dl.facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--p-space-2) var(--p-space-4); margin: 0; }
+dl.facts dt { color: var(--text-muted); }
+dl.facts dd { margin: 0; }
+.stamp { color: var(--text-muted); font-size: var(--p-text-sm); }
+.stamp[data-stale="true"] { color: var(--data-stale); }
+.note { color: var(--text-muted); font-size: var(--p-text-sm); }
+.fault-healthy { color: var(--status-ok); }
+.fault-unknown { color: var(--data-rejected); }
+.fault-inner-race, .fault-outer-race, .fault-ball { color: var(--sev-high); }
