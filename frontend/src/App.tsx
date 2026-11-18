@@ -1,8 +1,65 @@
-export default function App() {
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
+import { BrowserRouter, Navigate, NavLink, Outlet, Route, Routes } from "react-router";
+import { ApiError } from "./api/client";
+import type { User } from "./api/types";
+import { AuthProvider, useAuth } from "./auth/auth";
+import { navFor } from "./nav";
+import AlertsPage from "./pages/Alerts";
+import Login from "./pages/Login";
+import { useLive } from "./ws/useLive";
+
+const LIVE_LABEL = { online: "Live", connecting: "Menyambung…", offline: "Terputus" } as const;
+
+function Shell({ user }: { user: User }) {
+  const { logout } = useAuth();
+  const status = useLive(true);
   return (
-    <main className="shell">
-      <h1>PredictMaint</h1>
-      <p className="muted">Antarmuka sedang dibangun (irisan 0): belum ada data yang ditampilkan.</p>
-    </main>
+    <>
+      <header className="app-header">
+        <p className="brand">PredictMaint</p>
+        <nav className="nav">{navFor(user.role).map((n) => <NavLink key={n.path} to={n.path}>{n.label}</NavLink>)}</nav>
+        <div className="who">
+          <span className="live" data-status={status}>{LIVE_LABEL[status]}</span>
+          <span>{user.username} · {user.role}</span>
+          <button className="btn ghost" onClick={logout}>Keluar</button>
+        </div>
+      </header>
+      <Outlet />
+    </>
+  );
+}
+
+function Protected() {
+  const { user, loading } = useAuth();
+  if (loading) return <p className="page muted">Memuat sesi…</p>;
+  if (!user) return <Navigate to="/login" replace />;
+  return <Shell user={user} />;
+}
+
+function Routing({ qc }: { qc: QueryClient }) {
+  const { user } = useAuth();
+  useEffect(() => { if (!user) qc.clear(); }, [user, qc]);
+  return (
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route element={<Protected />}>
+        <Route path="/alerts" element={<AlertsPage />} />
+        <Route path="*" element={<Navigate to="/alerts" replace />} />
+      </Route>
+    </Routes>
+  );
+}
+
+export default function App() {
+  const [qc] = useState(() => new QueryClient({
+    defaultOptions: { queries: { retry: (n, e) => !(e instanceof ApiError && e.status < 500) && n < 2 } },
+  }));
+  return (
+    <QueryClientProvider client={qc}>
+      <BrowserRouter>
+        <AuthProvider><Routing qc={qc} /></AuthProvider>
+      </BrowserRouter>
+    </QueryClientProvider>
   );
 }
