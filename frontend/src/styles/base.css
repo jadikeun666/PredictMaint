@@ -1,0 +1,8 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--p-font-sans); font-size: var(--p-text-md); line-height: 1.5; }
+code, .mono { font-family: var(--p-font-mono); }
+.tabular { font-variant-numeric: tabular-nums; }
+.muted { color: var(--text-muted); }
+.shell { padding: var(--p-space-6); max-width: 960px; margin: 0 auto; }
+:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
