@@ -71,3 +71,23 @@ select { background: var(--bg); color: var(--text); border: 1px solid var(--bord
 .flag-low { color: var(--sev-warning); }
 h2.section { margin: var(--p-space-6) 0 var(--p-space-3); font-size: var(--p-text-lg); }
 .st-failed { color: var(--sev-critical); }
+.skip-link { position: absolute; left: var(--p-space-2); top: -48px; z-index: 10; background: var(--accent); color: var(--on-accent); padding: var(--p-space-2) var(--p-space-3); border-radius: var(--btn-radius); }
+.skip-link:focus { top: var(--p-space-2); }
+main:focus { outline: none; }
+details.note { margin-top: var(--p-space-1); }
+details.note summary { cursor: pointer; }
+.legend { display: flex; flex-wrap: wrap; gap: var(--p-space-4); list-style: none; padding: 0; margin: var(--p-space-3) 0; }
+.legend li { display: inline-flex; gap: var(--p-space-2); align-items: center; font-size: var(--p-text-sm); }
+.swatch { width: 12px; height: 12px; border-radius: 3px; background: var(--bar, var(--accent)); }
+.swatch.sev-info { --bar: var(--sev-info); } .swatch.sev-warning { --bar: var(--sev-warning); }
+.swatch.sev-high { --bar: var(--sev-high); } .swatch.sev-critical { --bar: var(--sev-critical); }
+@media (pointer: coarse) {
+  .btn, input:not([type="checkbox"]), select { min-height: 44px; }
+  .nav a { padding: var(--p-space-3); }
+}
+@media (max-width: 720px) {
+  .app-header { flex-wrap: wrap; gap: var(--p-space-3); }
+  .nav { flex-wrap: wrap; flex-basis: 100%; order: 3; }
+  .page { padding: var(--p-space-4); }
+  .gantt-row { grid-template-columns: 110px 1fr; }
+}

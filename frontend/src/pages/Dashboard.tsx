@@ -8,7 +8,7 @@ import { Time } from "../components/Time";
 import { AlertSeverity, type PredictionPredictionType } from "../generated/enums";
 import { isStale } from "../lib/format";
 
-const REJECTED_HINT = "Fault berkeyakinan tinggi ditolak penjaga provenance: bearing_model ini belum divalidasi untuk model klasifikasi. Jalur normal selalu memetakan keyakinan < 0,6 ke UNKNOWN.";
+const REJECTED_HINT = "Prediksi fault berkeyakinan tinggi pada bearing_model yang belum divalidasi untuk model ini dipetakan ke UNKNOWN. Keyakinan yang tampil adalah nilai mentah model, bukan tanda bahwa kondisinya tidak diketahui. Jalur normal selalu memetakan keyakinan < 0,6 ke UNKNOWN.";
 
 // Urutan API menurun menurut predicted_at, jadi baris pertama = terbaru (diverifikasi oleh smoke-dashboard).
 const latest = (bearing: string, type: PredictionPredictionType) =>
@@ -38,7 +38,7 @@ function Classification({ p }: { p: Prediction }) {
     <>
       <span className={`badge fault-${(p.fault_class ?? "").toLowerCase().replace("_", "-")}`}>{p.fault_class}</span>{" "}
       <span className="tabular">keyakinan {conf}</span>
-      {rejected && <span className="note" title={REJECTED_HINT}> · ⓘ ditolak penjaga provenance</span>}
+      {rejected && <details className="note"><summary>ditolak penjaga provenance</summary>{REJECTED_HINT}</details>}
     </>
   );
 }

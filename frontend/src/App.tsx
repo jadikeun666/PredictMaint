@@ -16,21 +16,22 @@ import { useLive } from "./ws/useLive";
 
 const LIVE_LABEL = { online: "Live", connecting: "Menyambung…", offline: "Terputus" } as const;
 
-function Shell({ user }: { user: User }) {
+export function Shell({ user }: { user: User }) {
   const { logout } = useAuth();
   const status = useLive(true);
   return (
     <>
+      <a className="skip-link" href="#main">Lompat ke konten</a>
       <header className="app-header">
         <p className="brand">PredictMaint</p>
-        <nav className="nav">{navFor(user.role).map((n) => <NavLink key={n.path} to={n.path}>{n.label}</NavLink>)}</nav>
+        <nav className="nav" aria-label="Navigasi utama">{navFor(user.role).map((n) => <NavLink key={n.path} to={n.path}>{n.label}</NavLink>)}</nav>
         <div className="who">
           <span className="live" data-status={status}>{LIVE_LABEL[status]}</span>
           <span>{user.username} · {user.role}</span>
           <button className="btn ghost" onClick={logout}>Keluar</button>
         </div>
       </header>
-      <Outlet />
+      <main id="main" tabIndex={-1}><Outlet /></main>
     </>
   );
 }

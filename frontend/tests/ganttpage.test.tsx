@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import GanttPage from "../src/pages/Gantt";
@@ -44,6 +44,13 @@ describe("halaman Gantt", () => {
     expect(a.getAttribute("data-conflict")).toBe("true");
     expect(c.getAttribute("data-conflict")).toBe("false");
     expect(a.getAttribute("data-lane")).not.toBe(b.getAttribute("data-lane"));
+  });
+
+  it("legenda prioritas memuat keempat tingkat berurutan (warna tidak berdiri sendiri)", async () => {
+    renderPage();
+    await screen.findByText("IMS Set 1", { selector: "strong" });
+    const items = within(screen.getByRole("list", { name: "Legenda prioritas" })).getAllByRole("listitem").map((li) => li.textContent);
+    expect(items).toEqual(["LOW", "MEDIUM", "HIGH", "URGENT"]);
   });
 
   it("bar tertaut ke Work Order terkait", async () => {

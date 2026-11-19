@@ -97,6 +97,9 @@ export default function GanttPage() {
           {d.machines.map((m) => <MachineRow key={m.id} name={m.name} criticality={m.criticality} bars={m.work_orders} rs={rs} re={re} />)}
         </div>
       )}
+      <ul className="legend" aria-label="Legenda prioritas">
+        {WorkOrderPriority.map((p) => <li key={p}><span className={`swatch ${PRIORITY_CLASS[p]}`} aria-hidden="true" />{p}</li>)}
+      </ul>
       <p className="muted">⚠ + garis putus-putus = bentrok (jadwal beririsan pada mesin yang sama). Konflik dihitung terhadap semua pekerjaan terjadwal di mesin itu, tidak terpengaruh filter. Bar yang menempel bukan konflik.</p>
     </section>
   );

@@ -82,6 +82,13 @@ describe("dashboard", () => {
     expect(screen.getByTestId("alerts-b2").textContent).toContain("0");
   });
 
+  it("penjelasan penolakan penjaga terbaca tanpa hover: ada di dalam <details>, bukan atribut title", async () => {
+    renderPage({ bearings: [bearing("b1", "bearing-1")], cls: { b1: pred({ fault_class: "UNKNOWN", classification_confidence: "0.775" }) } });
+    const hint = await screen.findByText(/dipetakan ke UNKNOWN/);
+    expect(hint.closest("details")).not.toBeNull();
+    expect(document.querySelector('[title*="dipetakan ke UNKNOWN"]')).toBeNull();
+  });
+
   it("RPM dan status sensor tertulis tidak tersedia", async () => {
     renderPage({ bearings: [bearing("b1", "bearing-1")] });
     const label = await screen.findByText("RPM · status sensor");
