@@ -6,14 +6,12 @@ import type { Alert, Page } from "../api/types";
 import { useAuth } from "../auth/auth";
 import { canResolveAlert } from "../auth/permissions";
 import { SeverityBadge } from "../components/SeverityBadge";
+import { bearingLabel } from "../lib/objects";
 import { Time } from "../components/Time";
 import { ALERT_TYPE_LABEL } from "../lib/labels";
 
 function objectLabel(a: Alert, l?: Lookups): string {
-  if (a.bearing) {
-    const b = l?.bearings.get(a.bearing), m = b && l?.machines.get(b.machine);
-    return b && m ? `${m.name} / ${b.position_label}` : `bearing ${a.bearing.slice(0, 8)}`;
-  }
+  if (a.bearing) return bearingLabel(a.bearing, l);
   const p = a.spare_part ? l?.parts.get(a.spare_part) : undefined;
   return p ? `${p.sku}` : "-";
 }

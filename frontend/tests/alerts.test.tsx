@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AuthContext } from "../src/auth/auth";
 import AlertsPage from "../src/pages/Alerts";
@@ -50,7 +50,8 @@ describe("halaman Alert", () => {
     const calls = mockFetch(routes([alert]));
     renderAs("ENGINEER");
     fireEvent.click(await screen.findByRole("button", { name: "Selesaikan" }));
-    await vi.waitFor(() => expect(calls.some((c) => c.method === "POST" && c.url === "/api/v1/alerts/a1/resolve/")).toBe(true));
+    await waitFor(() => expect(calls.some((c) => c.method === "POST" && c.url === "/api/v1/alerts/a1/resolve/")).toBe(true));
+    await waitFor(() => expect(calls.filter((c) => c.method === "GET" && c.url.startsWith("/api/v1/alerts/?")).length).toBeGreaterThan(1));
   });
 
   it("keadaan kosong ditampilkan jujur", async () => {

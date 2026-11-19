@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "lint:tokens": "node scripts/check-tokens.mjs",
     "gen:enums": "python3 scripts/gen-enums.py",
-    "check:enums": "python3 scripts/gen-enums.py --check"
+    "check:enums": "python3 scripts/gen-enums.py --check",
+    "check:transitions": "node scripts/check-transitions.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "5.105.3",

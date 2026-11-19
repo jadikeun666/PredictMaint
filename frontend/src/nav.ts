@@ -6,8 +6,8 @@ const ALL = ["ADMIN", "ENGINEER", "TECHNICIAN", "VIEWER"] as const satisfies rea
 export const NAV: NavItem[] = [
   { path: "/dashboard", label: "Dashboard", roles: ALL, built: true },
   { path: "/alerts", label: "Alert", roles: ALL, built: true },
-  { path: "/work-orders", label: "Work Order", roles: ALL, built: false },
-  { path: "/gantt", label: "Jadwal", roles: ALL, built: false },
+  { path: "/work-orders", label: "Work Order", roles: ALL, built: true },
+  { path: "/gantt", label: "Jadwal", roles: ALL, built: true },
   { path: "/inventory", label: "Inventory", roles: ALL, built: false },
   { path: "/exports", label: "Ekspor", roles: ALL, built: false },
   { path: "/admin", label: "Admin", roles: ["ADMIN"], built: false },

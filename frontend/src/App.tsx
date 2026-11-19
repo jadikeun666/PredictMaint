@@ -7,7 +7,9 @@ import { AuthProvider, useAuth } from "./auth/auth";
 import { navFor } from "./nav";
 import AlertsPage from "./pages/Alerts";
 import DashboardPage from "./pages/Dashboard";
+import GanttPage from "./pages/Gantt";
 import Login from "./pages/Login";
+import WorkOrdersPage from "./pages/WorkOrders";
 import { useLive } from "./ws/useLive";
 
 const LIVE_LABEL = { online: "Live", connecting: "Menyambung…", offline: "Terputus" } as const;
@@ -47,6 +49,8 @@ function Routing({ qc }: { qc: QueryClient }) {
       <Route element={<Protected />}>
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/alerts" element={<AlertsPage />} />
+        <Route path="/work-orders" element={<WorkOrdersPage />} />
+        <Route path="/gantt" element={<GanttPage />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Route>
     </Routes>

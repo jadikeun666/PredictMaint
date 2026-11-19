@@ -1,4 +1,4 @@
-import type { AlertAlertType, AlertSeverity, BearingStatus, PredictionFaultClass, PredictionPredictionType, UserRole } from "../generated/enums";
+import type { AlertAlertType, AlertSeverity, BearingStatus, PredictionFaultClass, PredictionPredictionType, UserRole, WorkOrderPriority, WorkOrderStatus } from "../generated/enums";
 
 export interface Page<T> { next: string | null; previous: string | null; results: T[] }
 export interface User { id: string; username: string; email: string; first_name: string; last_name: string; role: UserRole; is_active: boolean; date_joined: string }
@@ -15,3 +15,17 @@ export interface Prediction {
   classification_confidence: string | null; predicted_rul_hours: string | null;
   rul_confidence_band_low_hours: string | null; rul_confidence_band_high_hours: string | null; model_version: string; predicted_at: string;
 }
+
+export interface WorkOrderPart { id: string; spare_part: string; spare_part_sku: string; quantity_required: number; quantity_reserved: number }
+export interface WorkOrder {
+  id: string; bearing: string; alert: string | null; status: WorkOrderStatus; priority: WorkOrderPriority;
+  scheduled_start: string | null; scheduled_end: string | null; actual_start: string | null; actual_end: string | null;
+  assigned_technician: string | null; notes: string; created_at: string; parts: WorkOrderPart[];
+}
+// Bentuk bar dari gantt.md (addendum 2026-10-08); dikunci oleh scripts/smoke-schedule.mjs terhadap data nyata.
+export interface GanttBar {
+  id: string; bearing_id: string; bearing_position_label: string; status: WorkOrderStatus; priority: WorkOrderPriority; priority_rank: number;
+  scheduled_start: string; scheduled_end: string; assigned_technician: { id: string; name: string } | null; label: string;
+  in_conflict: boolean; conflicts_with: string[];
+}
+export interface Gantt { range: { start: string; end: string }; machines: { id: string; name: string; criticality: string; work_orders: GanttBar[] }[] }
