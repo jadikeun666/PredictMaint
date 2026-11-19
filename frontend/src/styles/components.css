@@ -70,3 +70,4 @@ label.inline { display: inline-flex; gap: var(--p-space-2); align-items: center;
 select { background: var(--bg); color: var(--text); border: 1px solid var(--border-strong); border-radius: var(--btn-radius); padding: var(--p-space-2) var(--p-space-3); font: inherit; }
 .flag-low { color: var(--sev-warning); }
 h2.section { margin: var(--p-space-6) 0 var(--p-space-3); font-size: var(--p-text-lg); }
+.st-failed { color: var(--sev-critical); }

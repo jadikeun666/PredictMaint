@@ -35,7 +35,7 @@ export function refreshAccess(): Promise<string> {
   return refreshing;
 }
 
-export async function request<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
+async function authedFetch(path: string, init: { method?: string; body?: unknown } = {}): Promise<Response> {
   const send = (token: string | null) => fetch(path, {
     method: init.method ?? "GET",
     headers: { ...(init.body !== undefined ? { "Content-Type": "application/json" } : {}), ...(token ? { Authorization: `Bearer ${token}` } : {}) },
@@ -45,8 +45,21 @@ export async function request<T>(path: string, init: { method?: string; body?: u
   if (res.status === 401 && !path.startsWith("/api/v1/auth/")) {
     try { res = await send(await refreshAccess()); } catch (e) { clearTokens(); onAuthLost(); throw e; }
   }
+  return res;
+}
+
+export async function request<T>(path: string, init: { method?: string; body?: unknown } = {}): Promise<T> {
+  const res = await authedFetch(path, init);
   if (!res.ok) throw await toError(res);
   return res.status === 204 ? (undefined as T) : ((await res.json()) as T);
+}
+
+// Unduhan berkas: butuh header Bearer, jadi tidak bisa berupa tautan biasa.
+export async function requestBlob(path: string): Promise<{ blob: Blob; filename: string | null }> {
+  const res = await authedFetch(path);
+  if (!res.ok) throw await toError(res);
+  const m = /filename="?([^";]+)"?/.exec(res.headers.get("Content-Disposition") ?? "");
+  return { blob: await res.blob(), filename: m ? m[1] : null };
 }
 
 // Backend mengirim `next` sebagai URL absolut; hanya cursor-nya yang dipakai, path tetap relatif (lewat proxy).

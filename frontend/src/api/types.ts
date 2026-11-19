@@ -1,4 +1,4 @@
-import type { AlertAlertType, AlertSeverity, BearingStatus, PredictionFaultClass, PredictionPredictionType, StockMovementMovementType, UserRole, WorkOrderPriority, WorkOrderStatus } from "../generated/enums";
+import type { AlertAlertType, AlertSeverity, BearingStatus, ExportJobExportType, ExportJobStatus, PredictionFaultClass, PredictionPredictionType, StockMovementMovementType, UserRole, WorkOrderPriority, WorkOrderStatus } from "../generated/enums";
 
 export interface Page<T> { next: string | null; previous: string | null; results: T[] }
 export interface User { id: string; username: string; email: string; first_name: string; last_name: string; role: UserRole; is_active: boolean; date_joined: string }
@@ -36,4 +36,10 @@ export interface Gantt { range: { start: string; end: string }; machines: { id: 
 export interface StockMovement {
   id: string; spare_part: string; spare_part_sku: string; movement_type: StockMovementMovementType; quantity: number;
   reference_work_order: string | null; timestamp: string; reason: string | null;
+}
+
+export interface ExportJob {
+  id: string; export_type: ExportJobExportType; requested_by: string;
+  params: { start: string; end: string; bearing_id?: string; machine_ids?: string[]; bearing_ids?: string[] };
+  status: ExportJobStatus; requested_at: string; completed_at: string | null; download_url: string | null;
 }

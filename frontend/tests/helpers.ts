@@ -1,8 +1,9 @@
 import { vi } from "vitest";
 
 export interface Call { url: string; method: string; auth: string | null; body: unknown }
-export const fakeRes = (status: number, body: unknown = {}): Response =>
-  ({ ok: status >= 200 && status < 300, status, statusText: "", json: async () => body }) as unknown as Response;
+export const fakeRes = (status: number, body: unknown = {}, extra: { headers?: Record<string, string>; blob?: Blob } = {}): Response =>
+  ({ ok: status >= 200 && status < 300, status, statusText: "", json: async () => body,
+    headers: { get: (k: string) => extra.headers?.[k] ?? null }, blob: async () => extra.blob ?? new Blob([]) }) as unknown as Response;
 export const page = <T,>(results: T[], next: string | null = null) => ({ next, previous: null, results });
 
 export function mockFetch(handler: (c: Call) => Response | Promise<Response>) {

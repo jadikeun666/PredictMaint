@@ -7,6 +7,7 @@ import { AuthProvider, useAuth } from "./auth/auth";
 import { navFor } from "./nav";
 import AlertsPage from "./pages/Alerts";
 import DashboardPage from "./pages/Dashboard";
+import ExportsPage from "./pages/Exports";
 import GanttPage from "./pages/Gantt";
 import Login from "./pages/Login";
 import InventoryPage from "./pages/Inventory";
@@ -53,6 +54,7 @@ function Routing({ qc }: { qc: QueryClient }) {
         <Route path="/work-orders" element={<WorkOrdersPage />} />
         <Route path="/gantt" element={<GanttPage />} />
         <Route path="/inventory" element={<InventoryPage />} />
+        <Route path="/exports" element={<ExportsPage />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Route>
     </Routes>
