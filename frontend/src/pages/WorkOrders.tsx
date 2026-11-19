@@ -1,21 +1,16 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import { ApiError, cursorOf, request } from "../api/client";
+import { cursorOf, request } from "../api/client";
 import { loadLookups } from "../api/lookups";
 import type { Page, WorkOrder } from "../api/types";
 import { useAuth } from "../auth/auth";
 import { Time } from "../components/Time";
 import { fromLocalInput, toLocalInput } from "../lib/gantt";
+import { errText } from "../lib/errors";
 import { PRIORITY_CLASS, STATUS_CLASS } from "../lib/labels";
 import { bearingLabel } from "../lib/objects";
 import { availableTransitions, type Transition } from "../lib/transitions";
-
-const errText = (e: unknown) => {
-  if (!(e instanceof ApiError)) return "galat jaringan";
-  const f = Object.entries(e.errors ?? {}).map(([k, v]) => `${k}: ${v.join(", ")}`).join("; ");
-  return f ? `${e.detail} (${f})` : e.detail;
-};
 
 function TransitionPanel({ wo, t, onClose }: { wo: WorkOrder; t: Transition; onClose: () => void }) {
   const qc = useQueryClient();

@@ -5,7 +5,7 @@ import { throttleTrailing } from "../lib/throttle";
 import { createLive, type LiveStatus } from "./live";
 
 // Event hanya meng-invalidate query; REST yang mengambil data. prediction.created bisa datang tiap detik, jadi di-throttle 2 detik.
-// work_order.* meng-invalidate daftar Work Order dan Gantt.
+// work_order.* meng-invalidate Work Order, Gantt, dan stok (penyelesaian Work Order menerbitkan ISSUE).
 export function useLive(enabled: boolean): LiveStatus {
   const qc = useQueryClient();
   const [status, setStatus] = useState<LiveStatus>("offline");
@@ -18,7 +18,7 @@ export function useLive(enabled: boolean): LiveStatus {
       onEvent: (ch) => {
         if (ch.startsWith("alert.")) void qc.invalidateQueries({ queryKey: ["alerts"] });
         else if (ch === "prediction.created") preds.call();
-        else if (ch.startsWith("work_order.")) { for (const k of ["work-orders", "gantt"]) void qc.invalidateQueries({ queryKey: [k] }); }
+        else if (ch.startsWith("work_order.")) { for (const k of ["work-orders", "gantt", "spare-parts", "movements"]) void qc.invalidateQueries({ queryKey: [k] }); }
       },
       onResync: () => void qc.invalidateQueries(),
     });

@@ -8,7 +8,7 @@ export const NAV: NavItem[] = [
   { path: "/alerts", label: "Alert", roles: ALL, built: true },
   { path: "/work-orders", label: "Work Order", roles: ALL, built: true },
   { path: "/gantt", label: "Jadwal", roles: ALL, built: true },
-  { path: "/inventory", label: "Inventory", roles: ALL, built: false },
+  { path: "/inventory", label: "Inventory", roles: ALL, built: true },
   { path: "/exports", label: "Ekspor", roles: ALL, built: false },
   { path: "/admin", label: "Admin", roles: ["ADMIN"], built: false },
 ];

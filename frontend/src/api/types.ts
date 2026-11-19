@@ -1,10 +1,13 @@
-import type { AlertAlertType, AlertSeverity, BearingStatus, PredictionFaultClass, PredictionPredictionType, UserRole, WorkOrderPriority, WorkOrderStatus } from "../generated/enums";
+import type { AlertAlertType, AlertSeverity, BearingStatus, PredictionFaultClass, PredictionPredictionType, StockMovementMovementType, UserRole, WorkOrderPriority, WorkOrderStatus } from "../generated/enums";
 
 export interface Page<T> { next: string | null; previous: string | null; results: T[] }
 export interface User { id: string; username: string; email: string; first_name: string; last_name: string; role: UserRole; is_active: boolean; date_joined: string }
 export interface Machine { id: string; name: string }
 export interface Bearing { id: string; machine: string; position_label: string; bearing_model: string; status: BearingStatus }
-export interface SparePart { id: string; sku: string; name: string }
+export interface SparePart {
+  id: string; sku: string; name: string; quantity_on_hand: number; reorder_point: number; reorder_quantity: number;
+  unit_cost: string | null; supplier: string | null;
+}
 export interface Alert {
   id: string; bearing: string | null; spare_part: string | null; alert_type: AlertAlertType; severity: AlertSeverity;
   related_prediction: string | null; triggered_at: string; last_seen_at: string; resolved_at: string | null; resolved_by: string | null;
@@ -29,3 +32,8 @@ export interface GanttBar {
   in_conflict: boolean; conflicts_with: string[];
 }
 export interface Gantt { range: { start: string; end: string }; machines: { id: string; name: string; criticality: string; work_orders: GanttBar[] }[] }
+
+export interface StockMovement {
+  id: string; spare_part: string; spare_part_sku: string; movement_type: StockMovementMovementType; quantity: number;
+  reference_work_order: string | null; timestamp: string; reason: string | null;
+}
