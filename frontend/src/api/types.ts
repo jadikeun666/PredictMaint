@@ -1,9 +1,13 @@
+import type { MachineCriticality, SensorAxis, SensorSensorType, SensorSource } from "../generated/enums";
 import type { AlertAlertType, AlertSeverity, BearingStatus, ExportJobExportType, ExportJobStatus, PredictionFaultClass, PredictionPredictionType, StockMovementMovementType, UserRole, WorkOrderPriority, WorkOrderStatus } from "../generated/enums";
 
 export interface Page<T> { next: string | null; previous: string | null; results: T[] }
 export interface User { id: string; username: string; email: string; first_name: string; last_name: string; role: UserRole; is_active: boolean; date_joined: string }
-export interface Machine { id: string; name: string }
-export interface Bearing { id: string; machine: string; position_label: string; bearing_model: string; status: BearingStatus }
+export interface Machine { id: string; name: string; location: string; machine_type: string; criticality: MachineCriticality; created_at: string }
+export interface Bearing {
+  id: string; machine: string; position_label: string; bearing_model: string; status: BearingStatus;
+  ball_diameter_mm: string | null; pitch_diameter_mm: string | null; contact_angle_deg: string | null; num_balls: number | null; installed_at: string | null;
+}
 export interface SparePart {
   id: string; sku: string; name: string; quantity_on_hand: number; reorder_point: number; reorder_quantity: number;
   unit_cost: string | null; supplier: string | null;
@@ -42,4 +46,8 @@ export interface ExportJob {
   id: string; export_type: ExportJobExportType; requested_by: string;
   params: { start: string; end: string; bearing_id?: string; machine_ids?: string[]; bearing_ids?: string[] };
   status: ExportJobStatus; requested_at: string; completed_at: string | null; download_url: string | null;
+}
+
+export interface Sensor {
+  id: string; bearing: string; sensor_type: SensorSensorType; axis: SensorAxis; sample_rate_hz: number; source: SensorSource; mqtt_topic: string;
 }

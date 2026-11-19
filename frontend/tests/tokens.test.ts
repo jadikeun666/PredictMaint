@@ -11,7 +11,7 @@ for (const t of ["d", "l"]) {
   const add = (label: string, a: string, b: string, min: number) => rows.push([`${t}: ${label}`, g(a), g(b), min]);
   add("text/bg", "text", "bg", 4.5); add("text/surface", "text", "surface", 4.5);
   add("muted/surface", "muted", "surface", 4.5); add("muted/raised", "muted", "raised", 4.5);
-  add("on-accent/accent", "on-accent", "accent", 4.5); add("accent/surface", "accent", "surface", 3);
+  add("on-accent/accent", "on-accent", "accent", 4.5); add("accent/surface", "accent", "surface", 3); add("on-accent/critical (tombol hapus)", "on-accent", "critical", 4.5);
   add("border-strong/surface (kontrol interaktif)", "border-strong", "surface", 3);
   add("border-strong/raised (kontrol interaktif)", "border-strong", "raised", 3);
   for (const s of ["info", "warning", "high", "critical", "ok", "offline"]) add(`${s}/surface`, s, "surface", 4.5);

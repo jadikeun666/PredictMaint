@@ -10,6 +10,6 @@ export const NAV: NavItem[] = [
   { path: "/gantt", label: "Jadwal", roles: ALL, built: true },
   { path: "/inventory", label: "Inventory", roles: ALL, built: true },
   { path: "/exports", label: "Ekspor", roles: ALL, built: true },
-  { path: "/admin", label: "Admin", roles: ["ADMIN"], built: false },
+  { path: "/admin", label: "Admin", roles: ["ADMIN"], built: true },
 ];
 export const navFor = (role: UserRole) => NAV.filter((n) => n.built && n.roles.includes(role));

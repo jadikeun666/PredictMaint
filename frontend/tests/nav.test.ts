@@ -5,6 +5,10 @@ import { canResolveAlert } from "../src/auth/permissions";
 const ROLES = ["ADMIN", "ENGINEER", "TECHNICIAN", "VIEWER"] as const;
 
 describe("menu dan izin per role", () => {
+  it("menu Admin tampil hanya untuk ADMIN", () => {
+    expect(navFor("ADMIN").some((n) => n.path === "/admin")).toBe(true);
+    for (const r of ["ENGINEER", "TECHNICIAN", "VIEWER"] as const) expect(navFor(r).some((n) => n.path === "/admin")).toBe(false);
+  });
   it("halaman Admin hanya untuk ADMIN", () => {
     expect(NAV.find((n) => n.path === "/admin")?.roles).toEqual(["ADMIN"]);
   });

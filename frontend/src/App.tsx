@@ -5,6 +5,7 @@ import { ApiError } from "./api/client";
 import type { User } from "./api/types";
 import { AuthProvider, useAuth } from "./auth/auth";
 import { navFor } from "./nav";
+import AdminPage from "./pages/Admin";
 import AlertsPage from "./pages/Alerts";
 import DashboardPage from "./pages/Dashboard";
 import ExportsPage from "./pages/Exports";
@@ -56,6 +57,7 @@ function Routing({ qc }: { qc: QueryClient }) {
         <Route path="/gantt" element={<GanttPage />} />
         <Route path="/inventory" element={<InventoryPage />} />
         <Route path="/exports" element={<ExportsPage />} />
+        <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Route>
     </Routes>
