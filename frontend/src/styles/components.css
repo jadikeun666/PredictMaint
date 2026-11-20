@@ -100,3 +100,12 @@ details.note summary { cursor: pointer; }
 .subnav a { padding: var(--p-space-2) var(--p-space-3); border: 1px solid var(--border); border-radius: var(--p-radius-sm); color: var(--text-muted); text-decoration: none; }
 .subnav a[aria-current="page"] { color: var(--text); background: var(--raised); border-color: var(--border-strong); }
 @media (pointer: coarse) { .subnav a { min-height: 44px; display: inline-flex; align-items: center; } }
+.banner { border: 1px solid var(--data-stale); border-left-width: 4px; background: color-mix(in srgb, var(--data-stale) 10%, var(--surface)); border-radius: var(--p-radius-sm); padding: var(--p-space-3) var(--p-space-4); margin: 0 0 var(--p-space-4); }
+.stamp[data-stale="true"] { color: var(--text-muted); }
+.stamp[data-stale="true"] strong { color: var(--data-stale); }
+.badge.lg { font-size: var(--p-text-md); padding: 2px var(--p-space-3); }
+.value { font-size: var(--p-text-xl); font-weight: 600; }
+.tag { font-size: var(--p-text-xs); color: var(--text-muted); border: 1px solid var(--border); border-radius: var(--p-radius-sm); padding: 0 var(--p-space-2); white-space: nowrap; }
+details.howto { margin-top: var(--p-space-6); color: var(--text-muted); }
+details.howto summary { cursor: pointer; color: var(--text); }
+details.howto ul { padding-left: var(--p-space-6); }

@@ -89,6 +89,38 @@ describe("dashboard", () => {
     expect(document.querySelector('[title*="dipetakan ke UNKNOWN"]')).toBeNull();
   });
 
+  it("banner: semua prediksi basi -> satu banner dengan umur data terbaru", async () => {
+    renderPage({ bearings: [bearing("b1", "bearing-1"), bearing("b2", "bearing-2")],
+      cls: { b1: pred({ predicted_at: "2026-11-10T01:41:03Z" }), b2: pred({ bearing: "b2", predicted_at: "2026-11-09T01:00:00Z" }) },
+      rul: { b1: rul({ predicted_at: "2026-11-10T01:40:00Z" }) } });
+    const banner = await screen.findByTestId("stale-banner");
+    expect(banner.textContent).toContain("Semua prediksi berumur lebih dari 1 jam");
+    expect(banner.textContent).toContain("hari lalu");
+    expect(screen.getAllByTestId("stale-banner")).toHaveLength(1);
+  });
+
+  it("tanpa banner bila ada prediksi segar", async () => {
+    renderPage({ bearings: [bearing("b1", "bearing-1")], cls: { b1: pred({ predicted_at: new Date().toISOString() }) }, rul: { b1: rul() } });
+    await screen.findByText(/keyakinan 0\.900/);
+    await screen.findByText(/120\.50 jam/);
+    expect(screen.queryByTestId("stale-banner")).toBeNull();
+  });
+
+  it("tanpa banner bila belum ada prediksi sama sekali (kartu sudah menjelaskan)", async () => {
+    renderPage({ bearings: [bearing("b1", "bearing-1")] });
+    await screen.findAllByText(/belum ada prediksi/);
+    expect(screen.queryByTestId("stale-banner")).toBeNull();
+  });
+
+  it("panel Cara membaca memuat batas domain model RUL satu kali, bukan di tiap kartu", async () => {
+    renderPage({ bearings: [bearing("b1", "bearing-1"), bearing("b2", "bearing-2")], cls: { b1: pred() }, rul: { b1: rul(), b2: rul({ bearing: "b2" }) } });
+    await screen.findAllByText(/120\.50 jam/);
+    const hint = screen.getByText(/dilatih hanya pada data run-to-failure IMS/);
+    expect(hint.closest("details")).not.toBeNull();
+    expect(screen.queryByText(/Informasi saja:/)).toBeNull();
+    expect(screen.getAllByText("informasi saja")).toHaveLength(2);
+  });
+
   it("RPM dan status sensor tertulis tidak tersedia", async () => {
     renderPage({ bearings: [bearing("b1", "bearing-1")] });
     const label = await screen.findByText("RPM · status sensor");

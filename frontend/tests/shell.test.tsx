@@ -25,6 +25,11 @@ describe("Shell: landmark dan navigasi keyboard", () => {
     expect(screen.getByRole("link", { name: "Lompat ke konten" }).getAttribute("href")).toBe("#main");
     expect(screen.getByRole("navigation", { name: "Navigasi utama" })).toBeTruthy();
   });
+  it("indikator koneksi tidak mengklaim Live (data bisa lama); menyebut status koneksi", () => {
+    renderShell();
+    expect(screen.getByText("Tersambung")).toBeTruthy();
+    expect(screen.queryByText("Live")).toBeNull();
+  });
   it("skip-link adalah elemen fokus pertama", () => {
     renderShell();
     const first = document.body.querySelector("a, button, input, select, textarea, [tabindex]:not([tabindex='-1'])");

@@ -15,7 +15,7 @@ import InventoryPage from "./pages/Inventory";
 import WorkOrdersPage from "./pages/WorkOrders";
 import { useLive } from "./ws/useLive";
 
-const LIVE_LABEL = { online: "Live", connecting: "Menyambung…", offline: "Terputus" } as const;
+const LIVE_LABEL = { online: "Tersambung", connecting: "Menyambung…", offline: "Terputus" } as const;
 
 export function Shell({ user }: { user: User }) {
   const { logout } = useAuth();
