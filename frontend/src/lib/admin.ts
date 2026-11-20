@@ -25,7 +25,7 @@ export const USER_FIELDS: Field[] = [
 export const MACHINE_FIELDS: Field[] = [
   { name: "name", label: "Nama", kind: "text", required: true, help: "Menjadi bagian topic MQTT; tidak bisa diubah selama mesin punya sensor." },
   { name: "location", label: "Lokasi", kind: "text" },
-  { name: "machine_type", label: "Tipe mesin", kind: "text" },
+  { name: "machine_type", label: "Tipe mesin", kind: "text", required: true },
   { name: "criticality", label: "Kritikalitas", kind: "select", options: MachineCriticality, required: true },
 ];
 export const BEARING_FIELDS: Field[] = [

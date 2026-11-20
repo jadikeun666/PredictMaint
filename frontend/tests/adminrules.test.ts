@@ -36,6 +36,14 @@ describe("buildBody: membuat", () => {
   });
 });
 
+describe("buildBody: mesin (machine_type wajib di backend, terbukti lewat penolakan nyata)", () => {
+  it("tanpa tipe mesin ditolak di klien; dengan tipe, kolom opsional kosong dihilangkan", () => {
+    expect(buildBody(MACHINE_FIELDS, blank(MACHINE_FIELDS, { name: "X", criticality: "MEDIUM" }), "create")).toEqual({ error: "Tipe mesin wajib diisi." });
+    expect(buildBody(MACHINE_FIELDS, blank(MACHINE_FIELDS, { name: "X", machine_type: "rig", criticality: "MEDIUM" }), "create"))
+      .toEqual({ body: { name: "X", machine_type: "rig", criticality: "MEDIUM" } });
+  });
+});
+
 describe("buildBody: mengubah", () => {
   const machine = { id: "m1", name: "IMS Set 1", location: "Lab", machine_type: "rig", criticality: "MEDIUM", created_at: "x" };
   const init = initialValues(MACHINE_FIELDS, machine);
