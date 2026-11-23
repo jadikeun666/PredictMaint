@@ -7,6 +7,7 @@ import { SeverityBadge } from "../components/SeverityBadge";
 import { Time } from "../components/Time";
 import { AlertSeverity, type PredictionPredictionType } from "../generated/enums";
 import { isStale, newestIso, relativeAge, STALE_AFTER_MS } from "../lib/format";
+import { useNow } from "../lib/useNow";
 
 const REJECTED_HINT = "Prediksi fault berkeyakinan tinggi pada bearing_model yang belum divalidasi untuk model ini dipetakan ke UNKNOWN. Keyakinan yang tampil adalah nilai mentah model, bukan tanda bahwa kondisinya tidak diketahui. Jalur normal selalu memetakan keyakinan < 0,6 ke UNKNOWN.";
 
@@ -16,11 +17,12 @@ const latest = (bearing: string, type: PredictionPredictionType) =>
 // Kartu dan banner halaman memakai kunci yang sama, jadi react-query hanya meminta sekali.
 const latestQuery = (bearing: string, type: PredictionPredictionType) => ({ queryKey: ["predictions", bearing, type] as const, queryFn: () => latest(bearing, type) });
 
-function Stamp({ p }: { p: Prediction }) {
-  const stale = isStale(p.predicted_at);
+export function Stamp({ p }: { p: Prediction }) {
+  const now = useNow();
+  const stale = isStale(p.predicted_at, now);
   return (
     <span className="stamp" data-stale={stale}>
-      {stale && <strong>Data lama · </strong>}{relativeAge(p.predicted_at)} · <Time iso={p.predicted_at} /> · <span className="mono">{p.model_version}</span>
+      {stale && <strong>Data lama · </strong>}{relativeAge(p.predicted_at, now)} · <Time iso={p.predicted_at} /> · <span className="mono">{p.model_version}</span>
     </span>
   );
 }
@@ -90,13 +92,14 @@ export default function DashboardPage() {
   const hidden = all.length - active.length;
   const preds = useQueries({ queries: active.flatMap((b) => [latestQuery(b.id, "CLASSIFICATION"), latestQuery(b.id, "RUL")]) });
   const newest = preds.length > 0 && preds.every((q) => q.isSuccess) ? newestIso(preds.map((q) => q.data?.predicted_at)) : null;
-  const allStale = newest !== null && isStale(newest);
+  const now = useNow();
+  const allStale = newest !== null && isStale(newest, now);
   return (
     <section className="page wide">
       <div className="page-head"><h1>Dashboard</h1><span className="muted">Prediksi terakhir yang tersimpan. 3D dan spectrogram belum tersedia.</span></div>
       {allStale && newest && (
         <p className="banner" role="note" data-testid="stale-banner">
-          <strong>Semua prediksi berumur lebih dari {STALE_AFTER_MS / 3_600_000} jam.</strong> Terbaru: <Time iso={newest} /> ({relativeAge(newest)}). Pipeline atau simulator mungkin tidak berjalan; angka di bawah bukan kondisi saat ini.
+          <strong>Semua prediksi berumur lebih dari {STALE_AFTER_MS / 3_600_000} jam.</strong> Terbaru: <Time iso={newest} /> ({relativeAge(newest, now)}). Pipeline atau simulator mungkin tidak berjalan; angka di bawah bukan kondisi saat ini.
         </p>
       )}
       {lookups.isPending && <p className="muted">Memuat…</p>}
