@@ -19,7 +19,7 @@ export function validateMovement(kind: MovementKind, qty: string, reason: string
   if (Math.abs(n) > INT_MAX) return { error: "Jumlah terlalu besar." };
   if (kind === "RECEIPT" && n <= 0) return { error: "Jumlah penerimaan harus bilangan bulat positif." };
   if (kind === "ADJUSTMENT") {
-    if (n === 0) return { error: "Jumlah penyesuaian tidak boleh nol." }; // shortcut: nol ditolak di klien; backend tidak mengaturnya
+    if (n === 0) return { error: "Jumlah penyesuaian tidak boleh nol." }; // shortcut: nol ditolak di klien padahal backend tidak mengaturnya, hapus pemeriksaan ini bila backend menolak atau menerima nol secara eksplisit
     if (r === "") return { error: "Alasan penyesuaian wajib diisi." };
   }
   return { body: { movement_type: kind, quantity: n, ...(r ? { reason: r } : {}) } };
