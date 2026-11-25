@@ -8,6 +8,7 @@ import { WorkOrderPriority, type WorkOrderStatus } from "../generated/enums";
 import { fmtUtc } from "../lib/format";
 import { assignLanes, barGeometry, rangeIso, ticks, toDateInput } from "../lib/gantt";
 import { PRIORITY_CLASS } from "../lib/labels";
+import { Icon } from "../components/Icon";
 
 // Backend hanya menerima dua status ini untuk Gantt (gantt.md section 2).
 const GANTT_STATUSES = ["SCHEDULED", "IN_PROGRESS"] as const satisfies readonly WorkOrderStatus[];
@@ -40,7 +41,7 @@ function MachineRow({ name, criticality, bars, rs, re }: { name: string; critica
           return (
             <Link key={b.id} to={`/work-orders?wo=${b.id}`} className={`gantt-bar ${PRIORITY_CLASS[b.priority]}`} data-conflict={b.in_conflict} data-lane={lanes[i]}
               style={{ left: `${g.left}%`, width: `${g.width}%`, "--lane": lanes[i] } as CSSProperties} title={detail} aria-label={detail}>
-              {g.clipStart && <span aria-hidden="true">◂ </span>}{b.in_conflict && <span aria-hidden="true">⚠ </span>}{b.label}{g.clipEnd && <span aria-hidden="true"> ▸</span>}
+              {g.clipStart && <span aria-hidden="true"><Icon name="left" /> </span>}{b.in_conflict && <span aria-hidden="true"><Icon name="warn" /> </span>}{b.label}{g.clipEnd && <span aria-hidden="true"> <Icon name="right" /></span>}
             </Link>
           );
         })}
@@ -100,7 +101,7 @@ export default function GanttPage() {
       <ul className="legend" aria-label="Legenda prioritas">
         {WorkOrderPriority.map((p) => <li key={p}><span className={`swatch ${PRIORITY_CLASS[p]}`} aria-hidden="true" />{p}</li>)}
       </ul>
-      <p className="muted">⚠ + garis putus-putus = bentrok (jadwal beririsan pada mesin yang sama). Konflik dihitung terhadap semua pekerjaan terjadwal di mesin itu, tidak terpengaruh filter. Bar yang menempel bukan konflik.</p>
+      <p className="muted"><Icon name="warn" /> + garis putus-putus = bentrok (jadwal beririsan pada mesin yang sama). Konflik dihitung terhadap semua pekerjaan terjadwal di mesin itu, tidak terpengaruh filter. Bar yang menempel bukan konflik.</p>
     </section>
   );
 }

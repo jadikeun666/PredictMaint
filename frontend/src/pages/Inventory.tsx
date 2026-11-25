@@ -8,6 +8,7 @@ import { canManageParts, canMoveStock } from "../auth/permissions";
 import { Time } from "../components/Time";
 import { errText } from "../lib/errors";
 import { buildPartBody, EMPTY_PART_FORM, isLow, MOVEMENT_KINDS, validateMovement, type MovementKind, type PartForm } from "../lib/inventory";
+import { Icon } from "../components/Icon";
 
 type Panel = { kind: "move"; part: SparePart } | { kind: "part"; part: SparePart | null } | null;
 
@@ -137,7 +138,7 @@ export default function InventoryPage() {
                     <td className="mono">{p.sku}</td><td>{p.name}</td>
                     <td className="tabular">{p.quantity_on_hand}</td><td className="tabular">{p.reorder_point}</td>
                     <td className="wrap">
-                      {low ? <span className="badge flag-low">▼ Di bawah titik pesan ulang</span> : "Cukup"}
+                      {low ? <span className="badge flag-low"><Icon name="down" /> Di bawah titik pesan ulang</span> : "Cukup"}
                       {hasAlert && <><br /><span className="note">Alert LOW_STOCK aktif</span></>}
                       {hasAlert && !low && <><br /><span className="note">Stok sudah cukup, tetapi alert hanya selesai otomatis lewat penerimaan (RECEIPT); penyesuaian tidak menyelesaikannya.</span></>}
                       {low && <><br /><span>Saran: pesan {p.reorder_quantity} unit dari {p.supplier ?? "pemasok belum diisi"}</span><br /><span className="note">Pemesanan dilakukan manual di luar sistem.</span></>}

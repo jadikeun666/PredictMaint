@@ -109,3 +109,5 @@ details.note summary { cursor: pointer; }
 details.howto { margin-top: var(--p-space-6); color: var(--text-muted); }
 details.howto summary { cursor: pointer; color: var(--text); }
 details.howto ul { padding-left: var(--p-space-6); }
+
+.icon { vertical-align: -0.125em; flex: none; }
