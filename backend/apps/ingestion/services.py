@@ -155,11 +155,16 @@ def resolve_sensor_offline_alert(sensor):
     from django.utils import timezone as _tz
     from apps.alerting.models import Alert
 
-    return Alert.objects.filter(
-        bearing=sensor.bearing,
-        alert_type=Alert.AlertType.SENSOR_OFFLINE,
-        resolved_at__isnull=True,
-    ).update(resolved_at=_tz.now())
+    from apps.realtime.helpers import resolve_alerts
+
+    return resolve_alerts(
+        Alert.objects.filter(
+            bearing=sensor.bearing,
+            alert_type=Alert.AlertType.SENSOR_OFFLINE,
+            resolved_at__isnull=True,
+        ),
+        resolved_at=_tz.now(),
+    )
 
 
 def upsert_sensor_offline_alert(sensor):
@@ -208,8 +213,13 @@ def resolve_sensor_offline_alert(sensor):
     from django.utils import timezone as _tz
     from apps.alerting.models import Alert
 
-    return Alert.objects.filter(
-        bearing=sensor.bearing,
-        alert_type=Alert.AlertType.SENSOR_OFFLINE,
-        resolved_at__isnull=True,
-    ).update(resolved_at=_tz.now())
+    from apps.realtime.helpers import resolve_alerts
+
+    return resolve_alerts(
+        Alert.objects.filter(
+            bearing=sensor.bearing,
+            alert_type=Alert.AlertType.SENSOR_OFFLINE,
+            resolved_at__isnull=True,
+        ),
+        resolved_at=_tz.now(),
+    )

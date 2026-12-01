@@ -1,0 +1,66 @@
+/* ===== L1 PRIMITIF: nilai mentah, tidak dipakai langsung oleh komponen ===== */
+:root {
+  --p-space-1: 4px; --p-space-2: 8px; --p-space-3: 12px; --p-space-4: 16px;
+  --p-space-6: 24px; --p-space-8: 32px;
+  --p-radius-sm: 6px; --p-radius-md: 10px;
+  --p-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --p-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --p-text-xs: 12px; --p-text-sm: 13px; --p-text-md: 14px; --p-text-lg: 16px; --p-text-xl: 20px; --p-text-2xl: 28px;
+  --p-dur-fast: 120ms; --p-dur-base: 200ms;
+
+  /* dark */
+  --p-d-bg: #0b0f14;  --p-d-surface: #111821; --p-d-raised: #172130; --p-d-border: #2a384b; --p-d-border-strong: #6b7c90;
+  --p-d-text: #e6edf3; --p-d-muted: #9aa7b5;
+  --p-d-accent: #4da3ff; --p-d-on-accent: #04121f;
+  --p-d-info: #7fa8dc; --p-d-warning: #f2b134; --p-d-high: #f58a4a; --p-d-critical: #ff6b6b;
+  --p-d-ok: #3fb68b; --p-d-offline: #8190a1;
+  /* light */
+  --p-l-bg: #f4f6f9;  --p-l-surface: #ffffff; --p-l-raised: #eef2f6; --p-l-border: #c9d3de; --p-l-border-strong: #6f8095;
+  --p-l-text: #12202e; --p-l-muted: #44566a;
+  --p-l-accent: #0b5fc4; --p-l-on-accent: #ffffff;
+  --p-l-info: #2f649f; --p-l-warning: #8a5a00; --p-l-high: #a8410a; --p-l-critical: #b3202a;
+  --p-l-ok: #11745a; --p-l-offline: #5c6b7c;
+}
+
+/* ===== L2 SEMANTIK: dipakai komponen; tema hanya mengganti lapis ini ===== */
+:root, :root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--p-d-bg); --surface: var(--p-d-surface); --raised: var(--p-d-raised); --border: var(--p-d-border); --border-strong: var(--p-d-border-strong);
+  --text: var(--p-d-text); --text-muted: var(--p-d-muted);
+  --accent: var(--p-d-accent); --on-accent: var(--p-d-on-accent);
+  --sev-info: var(--p-d-info); --sev-warning: var(--p-d-warning); --sev-high: var(--p-d-high); --sev-critical: var(--p-d-critical);
+  --status-ok: var(--p-d-ok); --status-offline: var(--p-d-offline);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: var(--p-l-bg); --surface: var(--p-l-surface); --raised: var(--p-l-raised); --border: var(--p-l-border); --border-strong: var(--p-l-border-strong);
+    --text: var(--p-l-text); --text-muted: var(--p-l-muted);
+    --accent: var(--p-l-accent); --on-accent: var(--p-l-on-accent);
+    --sev-info: var(--p-l-info); --sev-warning: var(--p-l-warning); --sev-high: var(--p-l-high); --sev-critical: var(--p-l-critical);
+    --status-ok: var(--p-l-ok); --status-offline: var(--p-l-offline);
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--p-l-bg); --surface: var(--p-l-surface); --raised: var(--p-l-raised); --border: var(--p-l-border); --border-strong: var(--p-l-border-strong);
+  --text: var(--p-l-text); --text-muted: var(--p-l-muted);
+  --accent: var(--p-l-accent); --on-accent: var(--p-l-on-accent);
+  --sev-info: var(--p-l-info); --sev-warning: var(--p-l-warning); --sev-high: var(--p-l-high); --sev-critical: var(--p-l-critical);
+  --status-ok: var(--p-l-ok); --status-offline: var(--p-l-offline);
+}
+:root {
+  /* keadaan data jujur */
+  --data-stale: var(--sev-warning);       /* data tua: tampil + "terakhir: <waktu>" */
+  --data-unavailable: var(--text-muted);  /* panel belum ada datanya / fitur belum tersedia */
+  --data-rejected: var(--text-muted);     /* UNKNOWN hasil penjaga provenance (garis putus-putus) */
+
+  /* ===== L3 KOMPONEN ===== */
+  --card-bg: var(--surface);   --card-border: var(--border);  --card-radius: var(--p-radius-md); --card-pad: var(--p-space-4);
+  --btn-bg: var(--accent);     --btn-fg: var(--on-accent);    --btn-radius: var(--p-radius-sm);
+  --table-row-h: 32px;         --table-stripe: var(--raised);
+  --badge-radius: var(--p-radius-sm);
+  --gantt-bar-radius: 4px;     --gantt-conflict-outline: var(--sev-critical);
+  --focus-ring: 2px solid var(--accent);
+}
+@media (prefers-reduced-motion: reduce) { :root { --p-dur-fast: 0ms; --p-dur-base: 0ms; } }

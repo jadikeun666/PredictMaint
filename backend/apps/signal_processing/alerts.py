@@ -33,8 +33,12 @@ def upsert_sensor_config_missing_alert(bearing):
 
 def resolve_sensor_config_missing_alert(bearing):
     now = timezone.now()
-    Alert.objects.filter(
-        bearing=bearing,
-        alert_type=Alert.AlertType.SENSOR_CONFIG_MISSING,
-        resolved_at__isnull=True,
-    ).update(resolved_at=now, resolved_by=None)
+    from apps.realtime.helpers import resolve_alerts
+    resolve_alerts(
+        Alert.objects.filter(
+            bearing=bearing,
+            alert_type=Alert.AlertType.SENSOR_CONFIG_MISSING,
+            resolved_at__isnull=True,
+        ),
+        resolved_at=now, resolved_by=None,
+    )

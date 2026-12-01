@@ -1,0 +1,15 @@
+import type { UserRole } from "./generated/enums";
+
+export interface NavItem { path: string; label: string; roles: readonly UserRole[]; built: boolean }
+const ALL = ["ADMIN", "ENGINEER", "TECHNICIAN", "VIEWER"] as const satisfies readonly UserRole[];
+
+export const NAV: NavItem[] = [
+  { path: "/dashboard", label: "Dashboard", roles: ALL, built: true },
+  { path: "/alerts", label: "Alert", roles: ALL, built: true },
+  { path: "/work-orders", label: "Work Order", roles: ALL, built: true },
+  { path: "/gantt", label: "Jadwal", roles: ALL, built: true },
+  { path: "/inventory", label: "Inventory", roles: ALL, built: true },
+  { path: "/exports", label: "Ekspor", roles: ALL, built: true },
+  { path: "/admin", label: "Admin", roles: ["ADMIN"], built: true },
+];
+export const navFor = (role: UserRole) => NAV.filter((n) => n.built && n.roles.includes(role));

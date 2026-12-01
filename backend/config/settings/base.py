@@ -39,6 +39,7 @@ LOCAL_APPS = [
     "apps.scheduling",
     "apps.inventory",
     "apps.exports",
+    "apps.realtime",
 ]
 
 INSTALLED_APPS = DJANGO_APPS + THIRD_PARTY_APPS + LOCAL_APPS
@@ -130,7 +131,7 @@ REDIS_URL = f"redis://{REDIS_HOST}:{REDIS_PORT}"
 CHANNEL_LAYERS = {
     "default": {
         "BACKEND": "channels_redis.core.RedisChannelLayer",
-        "CONFIG": {"hosts": [(REDIS_HOST, int(REDIS_PORT))]},
+        "CONFIG": {"hosts": [{"address": f"{REDIS_URL}/1", "socket_timeout": 15}]},  # Sesi G: redis-py 8 default 5s == brpop_timeout channels_redis -> TimeoutError; harus > 5s
     }
 }
 
@@ -156,3 +157,6 @@ MQTT_BROKER_HOST = os.environ.get("MQTT_BROKER_HOST", "mqtt-broker")
 MQTT_BROKER_PORT = os.environ.get("MQTT_BROKER_PORT", "1883")
 MQTT_BROKER_USERNAME = os.environ.get("MQTT_BROKER_USERNAME", "")
 MQTT_BROKER_PASSWORD = os.environ.get("MQTT_BROKER_PASSWORD", "")
+
+# RFC7807 untuk semua error DRF (config/exception_handler.py)
+REST_FRAMEWORK["EXCEPTION_HANDLER"] = "config.exception_handler.problem_exception_handler"

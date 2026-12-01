@@ -32,6 +32,7 @@ from apps.ml_inference import model_registry
 from apps.ml_inference.feature_extraction import engineer_features
 from apps.ml_inference.influx_client import write_prediction_ts
 from apps.ml_inference.persistence import save_classification_prediction
+from apps.ml_inference import provenance_guard
 
 logger = logging.getLogger(__name__)
 
@@ -188,6 +189,19 @@ def run_inference(bearing_id: str, window_id: str, captured_at: str, features: d
     else:
         fault_class = raw_predicted_class
 
+    # Sesi E: penjaga provenance (config/classification_provenance.py; flag mati = tanpa efek).
+    # Hanya mengubah fault_class -> "UNKNOWN" untuk prediksi fault berkeyakinan >= ambang pada
+    # bearing yang tidak tervalidasi untuk model_version ini. Keyakinan mentah TIDAK diubah.
+    provenance = provenance_guard.check(
+        bearing_id=bearing_id,
+        model_version=entry["model_version"],
+        raw_class=raw_predicted_class,
+        confidence=confidence,
+        threshold=CONFIDENCE_THRESHOLD,
+    )
+    if provenance.rejected:
+        fault_class = "UNKNOWN"
+
     prediction = save_classification_prediction(
         bearing_id=bearing_id,
         window_id=window_id,
@@ -219,6 +233,8 @@ def run_inference(bearing_id: str, window_id: str, captured_at: str, features: d
         entry["model_version"], prediction.id,
     )
 
+    _enqueue_rul_inference(bearing_id=bearing_id, window_id=window_id, captured_at=captured_at)
+
     return {
         "status": "classified",
         "bearing_id": bearing_id,
@@ -227,6 +243,32 @@ def run_inference(bearing_id: str, window_id: str, captured_at: str, features: d
         "fault_class": fault_class,
         "confidence": confidence,
         "raw_predicted_class": raw_predicted_class,
+        "provenance_rejected": provenance.rejected,
         "model_version": entry["model_version"],
         "prediction_id": str(prediction.id),
     }
+
+
+def _enqueue_rul_inference(bearing_id, window_id, captured_at):
+    """
+    Sesi C: enqueue RUL inference untuk window yang baru diklasifikasi. Kegagalan
+    enqueue TIDAK boleh mengganggu klasifikasi (try/except + log).
+    """
+    try:
+        current_app.send_task(
+            "apps.ml_inference.tasks.run_rul_inference",
+            kwargs={"bearing_id": str(bearing_id), "window_id": str(window_id), "captured_at": captured_at},
+            queue="ml_inference",
+        )
+    except Exception:
+        logger.exception("run_inference: gagal enqueue run_rul_inference window %s", window_id)
+
+
+@shared_task(name="apps.ml_inference.tasks.run_rul_inference")
+def run_rul_inference(bearing_id: str, window_id: str, captured_at: str):
+    """
+    RUL online (Sesi C). Import LAZY: autodiscover Celery mengimpor tasks.py di
+    SEMUA worker; torch hanya boleh termuat di worker ml_inference saat task jalan.
+    """
+    from apps.ml_inference import rul_inference
+    return rul_inference.run(bearing_id=bearing_id, window_id=window_id, captured_at=captured_at)
